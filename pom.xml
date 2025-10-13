@@ -23,7 +23,7 @@
     <module>chat-api</module>
     <module>chat-domain</module>
     <module>chat-infrastructure</module>
-    <module>chat-app</module>
+    <module>chat-http</module>
   </modules>
 
   <properties>
