@@ -1,4 +1,4 @@
-package com.zombie.business.chat.infrastruture.config;
+package com.zombie.business.chat.infrastruture.mybatis.config;
 
 import com.baomidou.mybatisplus.core.MybatisConfiguration;
 import com.baomidou.mybatisplus.extension.spring.MybatisSqlSessionFactoryBean;

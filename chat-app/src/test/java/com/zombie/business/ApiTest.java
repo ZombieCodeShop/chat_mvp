@@ -1,9 +1,7 @@
 package com.zombie.business;
 
-import com.zombie.business.chat.infrastruture.mapper.ChatSessionMapper;
-import com.zombie.business.chat.infrastruture.mapper.ChatUserMapper;
-import com.zombie.business.chat.infrastruture.po.ChatSession;
-import com.zombie.business.chat.infrastruture.po.ChatUser;
+import com.zombie.business.chat.infrastruture.mybatis.mapper.ChatUserMapper;
+import com.zombie.business.chat.infrastruture.mybatis.po.ChatUser;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
