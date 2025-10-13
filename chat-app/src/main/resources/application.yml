@@ -1,0 +1,5 @@
+spring:
+  config:
+    name: chat-mvp
+  profiles:
+    active: dev
