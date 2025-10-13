@@ -17,6 +17,14 @@
 
   <name>chatMVP</name>
   <description>基于netty聊天室 MVP实现</description>
+  <modules>
+    <module>chat-trigger</module>
+    <module>chat-common</module>
+    <module>chat-api</module>
+    <module>chat-domain</module>
+    <module>chat-infrastructure</module>
+    <module>chat-app</module>
+  </modules>
 
   <properties>
     <java.version>17</java.version>
