@@ -1,4 +1,4 @@
-package com.zombie.business.chat.infrastruture.mybatis.po;
+package com.zombie.business.chat.infrastructure.mybatis.po;
 
 import lombok.Data;
 import com.baomidou.mybatisplus.annotation.*;

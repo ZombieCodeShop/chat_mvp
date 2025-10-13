@@ -1,4 +1,4 @@
-package com.zombie.business.chat.infrastruture.mybatis.config;
+package com.zombie.business.chat.infrastructure.mybatis.config;
 
 import com.baomidou.mybatisplus.core.MybatisConfiguration;
 import com.baomidou.mybatisplus.extension.spring.MybatisSqlSessionFactoryBean;
@@ -11,7 +11,7 @@ import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import javax.sql.DataSource;
 
 @Configuration
-@MapperScan("com.zombie.business") // 扫描 Mapper 接口
+@MapperScan("com.zombie.business.chat.infrastructure.mybatis.mapper") // 扫描 Mapper 接口
 public class MyBatisPlusConfig {
     /**
      * 全局配置：日志、类型别名、Mapper XML 路径等

@@ -1,7 +1,11 @@
 package com.zombie.business;
 
+import com.zombie.business.chat.infrastructure.redis.IRedisService;
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
 
 /**
  * 聊天入口
@@ -11,6 +15,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  */
 @SpringBootApplication
 public class ChatApp {
+
     public static void main(String[] args){
         SpringApplication.run(ChatApp.class);
     }

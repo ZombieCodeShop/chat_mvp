@@ -1,8 +1,8 @@
-package com.zombie.business.chat.infrastruture.mybatis.mapper;
+package com.zombie.business.chat.infrastructure.mybatis.mapper;
 
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.zombie.business.chat.infrastruture.mybatis.po.ChatMessage;
+import com.zombie.business.chat.infrastructure.mybatis.po.ChatMessage;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
