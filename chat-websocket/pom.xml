@@ -29,5 +29,10 @@
             <artifactId>chat-common</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.zombie.business</groupId>
+            <artifactId>chat-infrastructure</artifactId>
+        </dependency>
+
     </dependencies>
 </project>

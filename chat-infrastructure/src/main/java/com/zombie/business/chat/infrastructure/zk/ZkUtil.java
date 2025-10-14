@@ -1,5 +1,6 @@
 package com.zombie.business.chat.infrastructure.zk;
 
+import cn.hutool.core.collection.CollUtil;
 import jakarta.annotation.Resource;
 import org.apache.curator.framework.CuratorFramework;
 import org.apache.zookeeper.CreateMode;
@@ -76,5 +77,22 @@ public class ZkUtil {
      */
     public void deleteNode(String path) throws Exception {
         curatorFramework.delete().deletingChildrenIfNeeded().forPath(path);
+    }
+
+    public void createParentNode(String path) throws Exception {
+        if (!isNodeExist(path)) {
+            curatorFramework.create()
+                    .creatingParentsIfNeeded()
+                    .withMode(CreateMode.PERSISTENT)
+                    .forPath(path);
+        }else {
+            // 是否存在子节点
+            List<String> children = getChildren(path);
+            if (CollUtil.isEmpty(children)) {
+                // 删除节点
+                deleteNode(path);
+                createParentNode(path);
+            }
+        }
     }
 }

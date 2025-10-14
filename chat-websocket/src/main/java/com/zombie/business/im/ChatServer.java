@@ -1,6 +1,8 @@
 package com.zombie.business.im;
 
+import com.zombie.business.chat.common.cocurrent.CommonTaskScheduler;
 import com.zombie.business.chat.common.util.IOUtil;
+import com.zombie.business.im.distributed.IMWork;
 import com.zombie.business.im.handler.ChatMessageHandler;
 import com.zombie.business.chat.common.im.coder.JsonDecoder;
 import com.zombie.business.chat.common.im.coder.JsonEncoder;
@@ -21,6 +23,7 @@ import io.netty.handler.ssl.SslContext;
 import io.netty.handler.ssl.SslContextBuilder;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
@@ -45,6 +48,9 @@ public class ChatServer {
 
     @Value("classpath:cert/server.key")
     private Resource serverKey;
+
+    @Autowired
+    private IMWork imWork;
 
 
     // 启动引导器
@@ -118,7 +124,10 @@ public class ChatServer {
                 b.localAddress(new InetSocketAddress(port));
             }
         }
-
+        // 挂载节点信息
+        CommonTaskScheduler.add(()->{
+            imWork.init(ip,port);
+        });
         //JVM关闭时的钩子函数
         Runtime.getRuntime().addShutdownHook(
                 new Thread(new Runnable() {
