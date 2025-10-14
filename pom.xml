@@ -24,6 +24,7 @@
     <module>chat-domain</module>
     <module>chat-infrastructure</module>
     <module>chat-http</module>
+    <module>chat-websocket</module>
   </modules>
 
   <properties>
@@ -37,6 +38,8 @@
     <project.version>1.0-SNAPSHOT</project.version>
 
     <curator.version>5.5.0</curator.version>
+
+    <netty.version>4.1.108.Final</netty.version>
   </properties>
 
   <dependencyManagement>
@@ -78,6 +81,21 @@
         <groupId>org.apache.curator</groupId>
         <artifactId>curator-recipes</artifactId>
         <version>${curator.version}</version>
+      </dependency>
+
+
+      <dependency>
+        <groupId>io.netty</groupId>
+        <artifactId>netty-bom</artifactId>
+        <version>4.1.108.Final</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <version>1.18.20</version>
       </dependency>
 
       <!-- https://mvnrepository.com/artifact/junit/junit -->

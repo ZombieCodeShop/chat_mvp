@@ -20,7 +20,7 @@ import java.util.concurrent.CountDownLatch;
  * @author XiePeiXun
  * @since 2025/10/13 12:21
  */
-@SpringBootTest(classes = ChatApp.class)
+@SpringBootTest(classes = ChatHttpApp.class)
 @RunWith(SpringJUnit4ClassRunner.class)
 @Slf4j
 public class ApiTest {
