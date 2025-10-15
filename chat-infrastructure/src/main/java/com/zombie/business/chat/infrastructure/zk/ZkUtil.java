@@ -3,6 +3,8 @@ package com.zombie.business.chat.infrastructure.zk;
 import cn.hutool.core.collection.CollUtil;
 import jakarta.annotation.Resource;
 import org.apache.curator.framework.CuratorFramework;
+import org.apache.curator.framework.recipes.cache.PathChildrenCache;
+import org.apache.curator.framework.recipes.cache.PathChildrenCacheListener;
 import org.apache.zookeeper.CreateMode;
 import org.apache.zookeeper.data.Stat;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -94,5 +96,11 @@ public class ZkUtil {
                 createParentNode(path);
             }
         }
+    }
+
+    public void watchChildren(String path,PathChildrenCacheListener listener) throws Exception {
+        PathChildrenCache childrenCache = new PathChildrenCache(curatorFramework, path, true);
+        childrenCache.getListenable().addListener(listener);
+        childrenCache.start(PathChildrenCache.StartMode.BUILD_INITIAL_CACHE);
     }
 }

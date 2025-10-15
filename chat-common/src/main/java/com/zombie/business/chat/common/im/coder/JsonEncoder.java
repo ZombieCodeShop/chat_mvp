@@ -1,5 +1,6 @@
 package com.zombie.business.chat.common.im.coder;
 
+import cn.hutool.json.JSONUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zombie.business.chat.common.im.message.WebSocketMessage;
 import io.netty.channel.ChannelHandlerContext;
@@ -13,7 +14,7 @@ public class JsonEncoder extends MessageToMessageEncoder<WebSocketMessage> {
     
     @Override
     protected void encode(ChannelHandlerContext ctx, WebSocketMessage message, List<Object> out) throws Exception {
-        String json = objectMapper.writeValueAsString(message);
+        String json = JSONUtil.toJsonStr(message);
         out.add(new TextWebSocketFrame(json));
     }
 }

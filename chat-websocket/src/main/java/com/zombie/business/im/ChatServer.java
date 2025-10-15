@@ -2,10 +2,12 @@ package com.zombie.business.im;
 
 import com.zombie.business.chat.common.cocurrent.CommonTaskScheduler;
 import com.zombie.business.chat.common.util.IOUtil;
-import com.zombie.business.im.distributed.IMWork;
-import com.zombie.business.im.handler.ChatMessageHandler;
+import com.zombie.business.im.handler.ServerExceptionHandler;
+import com.zombie.business.im.handler.ServerHandshakeHandler;
+import com.zombie.business.im.service.distributed.IMWorkReport;
 import com.zombie.business.chat.common.im.coder.JsonDecoder;
 import com.zombie.business.chat.common.im.coder.JsonEncoder;
+import com.zombie.business.im.service.distributed.IMWorkWatcher;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.buffer.PooledByteBufAllocator;
 import io.netty.channel.ChannelFuture;
@@ -43,14 +45,14 @@ public class ChatServer {
     private EventLoopGroup bg;
     private EventLoopGroup wg;
 
-    @Value("classpath:cert/server.crt")
-    private Resource serverCrt;
-
-    @Value("classpath:cert/server.key")
-    private Resource serverKey;
-
     @Autowired
-    private IMWork imWork;
+    private IMWorkReport imWork;
+    @Autowired
+    private IMWorkWatcher imWorkWatcher;
+    @Autowired
+    private ServerHandshakeHandler serverHandshakeHandler;
+    @Autowired
+    private ServerExceptionHandler serverExceptionHandler;
 
 
     // 启动引导器
@@ -75,16 +77,12 @@ public class ChatServer {
         b.option(ChannelOption.ALLOCATOR, PooledByteBufAllocator.DEFAULT);
 
 
-        final SslContext sslCtx = SslContextBuilder.forServer(serverCrt.getFile(), serverKey.getFile()).build();
-
         //5 装配流水线
         b.childHandler(new ChannelInitializer<SocketChannel>() {
             //有连接到达时会创建一个channel
             protected void initChannel(SocketChannel ch) throws Exception {
                 ChannelPipeline pipeline = ch.pipeline();
 
-                // ✅ 2. 添加 SSL Handler（必须放在最前面）
-                pipeline.addLast(sslCtx.newHandler(ch.alloc()));
                 //请求解码器和响应编码器,，等价于下面两行
                 pipeline.addLast("HttpServerCodec",new HttpServerCodec());
                 // HttpObjectAggregator 将HTTP消息的多个部分合成一条完整的HTTP消息
@@ -92,16 +90,15 @@ public class ChatServer {
                 // 把多个消息转换为一个单一的完全FullHttpRequest或是FullHttpResponse，
                 // 原因是HTTP解码器会在解析每个HTTP消息中生成多个消息对象如 HttpRequest/HttpResponse,HttpContent,LastHttpContent
                 pipeline.addLast("HttpObjectAggregator",new HttpObjectAggregator(65535));
-                // WebSocket报文处理，包括数据压缩与解压
-                 pipeline.addLast(new WebSocketServerCompressionHandler());
                 // WebSocketServerProtocolHandler是配置websocket的监听地址/协议包长度限制
                 pipeline.addLast(new WebSocketServerProtocolHandler("/chat", null, true, 10 * 1024));
                 // 编解码层
                 pipeline.addLast(new JsonDecoder());  // WebSocketFrame → Java对象(Map/POJO)
                 pipeline.addLast(new JsonEncoder());  // Java对象 → WebSocketFrame
 
-// 业务层
-                pipeline.addLast(new ChatMessageHandler());
+                // 业务层
+                pipeline.addLast(serverHandshakeHandler);
+                pipeline.addLast("err", serverExceptionHandler);
 
             }
         });
@@ -127,6 +124,7 @@ public class ChatServer {
         // 挂载节点信息
         CommonTaskScheduler.add(()->{
             imWork.init(ip,port);
+            imWorkWatcher.init();
         });
         //JVM关闭时的钩子函数
         Runtime.getRuntime().addShutdownHook(

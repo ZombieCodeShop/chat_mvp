@@ -14,6 +14,8 @@ import lombok.Getter;
 public enum MessageType {
     LOGIN("LOGIN"),
     LOGOUT("LOGOUT"),
+    PEER("PEER"),
+    PING("PING"),
     ;
     private String type;
 }
