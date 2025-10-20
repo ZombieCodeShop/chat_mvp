@@ -33,6 +33,16 @@
             <groupId>com.zombie.business</groupId>
             <artifactId>chat-infrastructure</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>com.zombie.business</groupId>
+            <artifactId>chat-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.zombie.business</groupId>
+            <artifactId>chat-domain</artifactId>
+        </dependency>
         <!-- https://mvnrepository.com/artifact/junit/junit -->
         <dependency>
             <groupId>junit</groupId>

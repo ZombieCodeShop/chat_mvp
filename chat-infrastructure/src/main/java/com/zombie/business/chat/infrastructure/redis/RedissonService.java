@@ -1,5 +1,6 @@
 package com.zombie.business.chat.infrastructure.redis;
 
+import com.zombie.business.chat.common.repo.IRedisService;
 import jakarta.annotation.Resource;
 import org.redisson.api.RBlockingQueue;
 import org.redisson.api.RBloomFilter;

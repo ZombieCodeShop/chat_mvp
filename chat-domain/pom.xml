@@ -24,5 +24,14 @@
             <version>3.8.1</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>com.zombie.business</groupId>
+            <artifactId>chat-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.zombie.business</groupId>
+            <artifactId>chat-api</artifactId>
+        </dependency>
+
     </dependencies>
 </project>

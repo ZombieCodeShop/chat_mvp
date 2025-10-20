@@ -1,6 +1,7 @@
 package com.zombie.business.chat.infrastructure.zk;
 
 import cn.hutool.core.collection.CollUtil;
+import com.zombie.business.chat.common.repo.IZkUtil;
 import jakarta.annotation.Resource;
 import org.apache.curator.framework.CuratorFramework;
 import org.apache.curator.framework.recipes.cache.PathChildrenCache;
@@ -12,8 +13,8 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-@Component
-public class ZkUtil {
+@Component("zkUtil")
+public class ZkUtil implements IZkUtil {
 
     @Resource
     private CuratorFramework curatorFramework;

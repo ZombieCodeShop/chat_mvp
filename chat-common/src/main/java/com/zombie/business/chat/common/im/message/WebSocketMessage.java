@@ -16,8 +16,6 @@ import java.io.Serializable;
 @AllArgsConstructor
 public class WebSocketMessage implements Serializable {
     private String type;        // 消息类型：login、chat、heartbeat等
-    private String from;        // 发送者
-    private String to;          // 接收者
     private Object data;        // 消息数据
     private long timestamp;     // 时间戳
     private String token;       // 认证令牌

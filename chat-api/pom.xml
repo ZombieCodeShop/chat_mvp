@@ -18,6 +18,9 @@
     </properties>
 
     <dependencies>
-
+        <dependency>
+            <groupId>com.zombie.business</groupId>
+            <artifactId>chat-common</artifactId>
+        </dependency>
     </dependencies>
 </project>

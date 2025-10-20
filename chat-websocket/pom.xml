@@ -31,8 +31,13 @@
 
         <dependency>
             <groupId>com.zombie.business</groupId>
+            <artifactId>chat-domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.zombie.business</groupId>
             <artifactId>chat-infrastructure</artifactId>
         </dependency>
+
 
         <dependency>
             <groupId>junit</groupId>
